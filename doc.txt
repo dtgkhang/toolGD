@@ -1,0 +1,9 @@
+https://elines.coscoshipping.com/ebusiness/cargotracking	7258369322	7259143760
+https://www.msc.com/en/track-a-shipment	MEDUVX371184	MEDUQL647516
+https://www.maersk.com/tracking/	247788405	253338019
+https://www.hmm21.com/e-service/general/trackNTrace/TrackNTrace.do	HYDA23782500	BOMA93248900
+https://www.wanhai.com/views/quick/cargo_tracking.xhtml	015FX11465	034F524193
+https://ct.shipmentlink.com/servlet/TDB1_CargoTracking.do	020500155629	003500533012
+https://e-solution.yangming.com/e-service/Track_Trace/track_trace_cargo_tracking.aspx	I465086199	I226410387
+https://www.cma-cgm.com/ebusiness/tracking	NAM7470840	NAM7499457
+https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking	RICFG0874900	RICF47760700

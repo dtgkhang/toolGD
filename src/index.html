@@ -1,0 +1,74 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipment Tracking Tool</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-4 bg-gray-100">
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+        <h1 class="text-2xl font-bold mb-4">Shipment Tracking Tool</h1>
+        
+        <div id="source-selection" class="flex flex-wrap mb-4">
+            <label class="flex items-center mr-4">
+                <input type="radio" name="source" value="maersk" checked class="mr-2">
+                MAERSK
+            </label>
+            <label class="flex items-center mr-4">
+                <input type="radio" name="source" value="one" class="mr-2">
+                ONE
+            </label>
+            <label class="flex items-center mr-4">
+                <input type="radio" name="source" value="shipmentlink" class="mr-2">
+                SHIPMENTLINK
+            </label>
+            <label class="flex items-center">
+                <input type="radio" name="source" value="yangming" class="mr-2">
+                YANGMING
+            </label>
+        </div>
+
+        <div class="mb-4">
+            <label for="excel-input" class="block mb-2">Upload Excel File:</label>
+            <input type="file" id="excel-input" accept=".xlsx" class="border p-2 w-full">
+        </div>
+
+        <div class="flex mb-4">
+            <button id="track-btn" class="bg-blue-500 text-white px-4 py-2 rounded mr-2" disabled>Tra cứu</button>
+            <button id="cancel-btn" class="bg-red-500 text-white px-4 py-2 rounded mr-2 hidden">Hủy</button>
+            <button id="export-btn" class="bg-green-500 text-white px-4 py-2 rounded" disabled>Xuất Excel</button>
+        </div>
+
+        <div id="progress-section" class="hidden mb-4">
+            <div class="bg-gray-200 h-4 rounded">
+                <div id="progress-bar" class="bg-blue-500 h-4 rounded" style="width: 0%"></div>
+            </div>
+            <p id="progress-text" class="text-sm mt-1"></p>
+        </div>
+
+        <div id="error-section" class="text-red-500 mb-4 hidden"></div>
+
+        <div id="results-section" class="hidden">
+            <table class="w-full border">
+                <thead>
+                    <tr class="bg-blue-100">
+                        <th class="p-2">Company</th>
+                        <th class="p-2">Tracking ID</th>
+                        <th class="p-2">Status</th>
+                        <th class="p-2">B/L No.</th>
+                        <th class="p-2">Current Status</th>
+                        <th class="p-2">Details</th>
+                    </tr>
+                </thead>
+                <tbody id="results-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>

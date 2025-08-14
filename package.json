@@ -1,0 +1,56 @@
+{
+  "name": "maersk-tracker",
+  "version": "1.0.0",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --ia32",
+    "clean": "rmdir /s /q dist node_modules",
+    "install-puppeteer": "set PUPPETEER_DOWNLOAD_PATH=./chromium && npm install puppeteer@23.0.2"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "puppeteer": "^23.0.2",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "ws": "^8.14.2",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.example.maersktracker",
+    "productName": "Maersk Tracker",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "extraResources": [
+      {
+        "from": "./chromium",
+        "to": "chromium"
+      },
+      "src/assets/**/*"
+    ],
+    "asar": true,
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
